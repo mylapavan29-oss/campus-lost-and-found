@@ -6,9 +6,12 @@
 ========================================= */
 
 // API URLS
-const API_URL = "http://localhost:5000/api/items";
-const AUTH_URL = "http://localhost:5000/api/auth";
-const ADMIN_URL = "http://localhost:5000/api/admin";
+// const API_URL = "http://localhost:5000/api/items";
+// const AUTH_URL = "http://localhost:5000/api/auth";
+// const ADMIN_URL = "http://localhost:5000/api/admin";
+const API_URL = "/api/items";
+const AUTH_URL = "/api/auth";
+const ADMIN_URL = "/api/admin";
 
 // =========================================
 // DOM ELEMENTS
