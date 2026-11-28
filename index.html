@@ -1,0 +1,445 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusFind | Campus Lost & Found Portal</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <a href="#home" class="logo">
+      <span class="logo-icon">⌖</span>
+      <span class="logo-text">Campus<span>Find</span>
+        <small>Lost & Found Made Easy</small>
+      </span>
+    </a>
+
+    <nav class="nav-links">
+      <a class="active" href="#home">⌂ &nbsp; Home</a>
+      <a href="#items">Browse Items</a>
+      <a href="#items" id="navReportLink">Report Item</a>
+      <a href="#how">About</a>
+    </nav>
+
+    <div class="nav-auth">
+      <button class="search-icon" type="button" aria-label="Search"
+        onclick="document.getElementById('searchInput').focus(); document.getElementById('items').scrollIntoView({behavior:'smooth'});">
+        ⌕
+      </button>
+
+      <button class="btn btn-outline" id="loginBtn">Login</button>
+      <button class="btn btn-primary" id="registerBtn">Register</button>
+
+      <div id="userInfo" hidden>
+        <span class="welcome-user">Welcome, <strong id="loggedInUser"></strong></span>
+
+        <button class="btn btn-outline" id="myReportsBtn" type="button" hidden>
+          My Reports
+        </button>
+
+        <button class="btn btn-outline" id="adminDashboardBtn" hidden>
+          Admin Dashboard
+        </button>
+
+        <button class="btn btn-primary" id="reportBtn">Report Item</button>
+        <button class="btn btn-outline" id="logoutBtn">Logout</button>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <span class="tag">YOUR CAMPUS. YOUR COMMUNITY.</span>
+
+      <h1>
+        Find What You <span>Lost.</span><br>
+        Return What You <span>Found.</span>
+      </h1>
+
+      <p>
+        CampusFind helps you easily report, find and return lost items
+        on campus. Together, let's keep our campus connected!
+      </p>
+
+      <div class="hero-actions">
+        <a href="#items" class="btn btn-primary">⌕ &nbsp; Browse Items</a>
+        <button class="btn btn-outline" id="heroReportBtn">＋ &nbsp; Report Item</button>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-visual-content">
+        <div class="hero-emblem">🎒</div>
+        <span class="hero-decoration">✦</span>
+        <p>A Smarter Campus<br><strong>Together</strong></p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- PUBLIC STATISTICS -->
+  <section class="public-stats">
+    <div class="public-stat-card">
+      <span class="public-stat-icon">▣</span>
+      <div>
+        <p>Total Items</p>
+        <h3 id="totalItems">0</h3>
+      </div>
+    </div>
+
+    <div class="public-stat-card">
+      <span class="public-stat-icon lost-icon">⚠</span>
+      <div>
+        <p>Lost Items</p>
+        <h3 id="publicLostItems">0</h3>
+      </div>
+    </div>
+
+    <div class="public-stat-card">
+      <span class="public-stat-icon found-icon">✓</span>
+      <div>
+        <p>Found Items</p>
+        <h3 id="publicFoundItems">0</h3>
+      </div>
+    </div>
+
+    <div class="public-stat-card">
+      <span class="public-stat-icon users-icon">♟</span>
+      <div>
+        <p>Total Users</p>
+        <h3 id="publicTotalUsers">0</h3>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- MAIN DASHBOARD LAYOUT -->
+  <main class="dashboard-layout">
+
+    <!-- LATEST ITEMS -->
+    <section class="latest-panel" id="items">
+      <div class="panel-heading">
+        <h2><span class="heading-icon">▣</span> Latest Items</h2>
+        <a href="#searchInput" class="view-all-link">View All →</a>
+      </div>
+
+      <div class="search-panel">
+        <div class="search-input">
+          <span>⌕</span>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search item name, description or location..."
+          >
+        </div>
+
+        <div class="items-toolbar">
+          <select id="categoryFilter">
+            <option value="">All Categories</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Accessories">Accessories</option>
+            <option value="Documents">Documents</option>
+            <option value="Bags">Bags</option>
+            <option value="Clothing">Clothing</option>
+            <option value="Others">Others</option>
+          </select>
+
+          <select id="typeFilter">
+            <option value="">All Types</option>
+            <option value="Lost">Lost Items</option>
+            <option value="Found">Found Items</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="items-toolbar results-toolbar">
+        <p id="resultCount">Showing all items</p>
+        <span class="live-label">● LIVE LISTINGS</span>
+      </div>
+
+      <div class="items-grid" id="itemsGrid"></div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <div>🔎</div>
+        <h3>No items found</h3>
+        <p>Try another search or category.</p>
+      </div>
+    </section>
+
+
+    <!-- MY REPORTS SECTION -->
+    <section class="latest-panel my-reports-section" id="myReportsSection" hidden>
+      <div class="panel-heading">
+        <h2><span class="heading-icon">▣</span> My Reports</h2>
+        <span class="live-label">YOUR LISTINGS</span>
+      </div>
+
+      <p class="my-reports-description">
+        View and manage the items you have reported.
+      </p>
+
+      <div class="items-grid" id="myReportsGrid"></div>
+
+      <div class="empty-state" id="myReportsEmpty" hidden>
+        <div>📋</div>
+        <h3>No reports yet</h3>
+        <p>Your reported items will appear here.</p>
+      </div>
+    </section>
+
+
+    <!-- ADMIN DASHBOARD: VISIBLE ONLY TO ADMIN -->
+    <section class="admin-section" id="adminDashboard" hidden>
+      <div class="panel-heading admin-panel-heading">
+        <h2><span class="heading-icon">⬟</span> Admin Dashboard</h2>
+        <span class="admin-access-label">Administrator</span>
+      </div>
+
+      <div class="admin-stats">
+        <div class="admin-stat-card total-stat">
+          <span>▣</span>
+          <h3 id="adminTotalItems">0</h3>
+          <p>Total Items</p>
+        </div>
+
+        <div class="admin-stat-card lost-stat">
+          <span>⚠</span>
+          <h3 id="lostItems">0</h3>
+          <p>Lost Items</p>
+        </div>
+
+        <div class="admin-stat-card found-stat">
+          <span>✓</span>
+          <h3 id="foundItems">0</h3>
+          <p>Found Items</p>
+        </div>
+
+        <div class="admin-stat-card users-stat">
+          <span>♟</span>
+          <h3 id="totalUsers">0</h3>
+          <p>Total Users</p>
+        </div>
+      </div>
+
+      <div class="recent-items-heading">
+        <h3>Recent Items</h3>
+        <span>Live Overview</span>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Item Name</th>
+              <th>Type</th>
+              <th>Category</th>
+              <th>Location</th>
+              <th>Status</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="itemsTable">
+            <tr>
+              <td colspan="6">Loading items...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="admin-active-summary">
+        <span class="active-dot"></span>
+        Active Items: <strong id="activeItems">0</strong>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- HOW IT WORKS -->
+  <section class="how-section" id="how">
+    <div class="how-intro">
+      <span class="how-lightbulb">✦</span>
+      <div>
+        <h2>How It Works?</h2>
+        <p>Get started in just 3 simple steps</p>
+      </div>
+    </div>
+
+    <div class="how-step">
+      <span class="step-number">1</span>
+      <span class="step-icon">✎</span>
+      <div>
+        <h3>Report</h3>
+        <p>Tell us about your lost or found item</p>
+      </div>
+    </div>
+
+    <span class="step-arrow">→</span>
+
+    <div class="how-step">
+      <span class="step-number">2</span>
+      <span class="step-icon">⌕</span>
+      <div>
+        <h3>Search</h3>
+        <p>Find items on campus</p>
+      </div>
+    </div>
+
+    <span class="step-arrow">→</span>
+
+    <div class="how-step">
+      <span class="step-number">3</span>
+      <span class="step-icon">♧</span>
+      <div>
+        <h3>Connect</h3>
+        <p>Get your item back</p>
+      </div>
+    </div>
+
+    <div class="connected-banner">
+      <span class="heart-icon">♡</span>
+      <div>
+        <h3>A More Connected Campus</h3>
+        <p>Together, we can build a caring and helpful campus community.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- AUTH MODAL -->
+  <div class="modal" id="authModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <span class="tag">WELCOME TO CAMPUSFIND</span>
+          <h2 id="authTitle">Login</h2>
+        </div>
+        <button class="close-btn" id="closeAuthModal">×</button>
+      </div>
+
+      <form id="authForm">
+        <div class="form-group" id="nameField" hidden>
+          <label for="authName">Full Name</label>
+          <input type="text" id="authName" placeholder="Enter your full name">
+        </div>
+
+        <div class="form-group">
+          <label for="authEmail">Email Address</label>
+          <input type="email" id="authEmail" placeholder="Enter your email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="authPassword">Password</label>
+          <input type="password" id="authPassword" placeholder="Enter your password" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary submit-btn" id="authSubmit">
+          Login
+        </button>
+      </form>
+
+      <p class="auth-switch" id="authSwitchText">
+        Don't have an account?
+        <button type="button" id="switchAuth">Register</button>
+      </p>
+    </div>
+  </div>
+
+
+  <!-- REPORT ITEM MODAL -->
+  <div class="modal" id="reportModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <span class="tag">CAMPUS COMMUNITY</span>
+          <h2>Report an Item</h2>
+        </div>
+        <button class="close-btn" id="closeModal">×</button>
+      </div>
+
+      <form id="reportForm">
+        <div class="form-group">
+          <label for="itemType">Report Type</label>
+          <select id="itemType" required>
+            <option value="">Select report type</option>
+            <option value="Lost">Lost Item</option>
+            <option value="Found">Found Item</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="itemName">Item Name</label>
+          <input type="text" id="itemName" placeholder="Example: Black Wallet" required>
+        </div>
+
+        <div class="form-group">
+          <label for="itemCategory">Category</label>
+          <select id="itemCategory" required>
+            <option value="">Select category</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Accessories">Accessories</option>
+            <option value="Documents">Documents</option>
+            <option value="Bags">Bags</option>
+            <option value="Clothing">Clothing</option>
+            <option value="Others">Others</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="itemDescription">Description</label>
+          <textarea id="itemDescription" placeholder="Describe the item..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="itemLocation">Location</label>
+          <input type="text" id="itemLocation" placeholder="Where was it lost or found?" required>
+        </div>
+
+        <div class="form-group">
+          <label for="itemDate">Date</label>
+          <input type="date" id="itemDate" required>
+        </div>
+
+        <div class="form-group">
+          <label for="itemImage">Upload Image (Optional)</label>
+          <input type="file" id="itemImage" accept="image/*">
+        </div>
+
+        <button type="submit" class="btn btn-primary submit-btn">
+          Submit Report
+        </button>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <a href="#home" class="logo">
+      <span class="logo-icon">⌖</span>
+      <span class="logo-text">Campus<span>Find</span>
+        <small>Lost & Found Made Easy</small>
+      </span>
+    </a>
+    <p>Connecting people with their belongings, one report at a time.</p>
+    <span>© 2026 CampusFind. All rights reserved.</span>
+  </footer>
+
+  <script src="code.js"></script>
+</body>
+</html>

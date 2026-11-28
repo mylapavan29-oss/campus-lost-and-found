@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusFind - Admin Dashboard</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <header class="admin-header">
+    <h1>CampusFind Admin</h1>
+    <div>
+      <span>Administrator</span>
+      <button id="logoutBtn">Logout</button>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <h2>Admin Dashboard</h2>
+    <p>Manage campus lost and found reports.</p>
+
+    <section class="stats">
+      <div class="stat-card">
+        <h3>Total Items</h3>
+        <p id="totalItems">0</p>
+      </div>
+
+      <div class="stat-card">
+        <h3>Lost Items</h3>
+        <p id="lostItems">0</p>
+      </div>
+
+      <div class="stat-card">
+        <h3>Found Items</h3>
+        <p id="foundItems">0</p>
+      </div>
+
+      <div class="stat-card">
+        <h3>Active Items</h3>
+        <p id="activeItems">0</p>
+      </div>
+
+      <div class="stat-card">
+        <h3>Total Users</h3>
+        <p id="totalUsers">0</p>
+      </div>
+    </section>
+
+    <section class="items-section">
+      <h2>All Reported Items</h2>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Item Name</th>
+              <th>Type</th>
+              <th>Category</th>
+              <th>Location</th>
+              <th>Status</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="itemsTable">
+            <tr>
+              <td colspan="6">Loading items...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>
