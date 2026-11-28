@@ -6,9 +6,6 @@
 ========================================= */
 
 // API URLS
-// const API_URL = "http://localhost:5000/api/items";
-// const AUTH_URL = "http://localhost:5000/api/auth";
-// const ADMIN_URL = "http://localhost:5000/api/admin";
 const API_URL = "/api/items";
 const AUTH_URL = "/api/auth";
 const ADMIN_URL = "/api/admin";
@@ -505,6 +502,35 @@ function renderMyReports(reports) {
 }
 
 // =========================================
+// UPDATE PUBLIC LOST / FOUND COUNTERS
+// =========================================
+
+function updatePublicStats() {
+  const publicLostItems = document.getElementById("publicLostItems");
+  const publicFoundItems = document.getElementById("publicFoundItems");
+
+  const lostCount = items.filter(item =>
+    String(item.type || "").toLowerCase() === "lost"
+  ).length;
+
+  const foundCount = items.filter(item =>
+    String(item.type || "").toLowerCase() === "found"
+  ).length;
+
+  if (totalItems) {
+    totalItems.textContent = items.length;
+  }
+
+  if (publicLostItems) {
+    publicLostItems.textContent = lostCount;
+  }
+
+  if (publicFoundItems) {
+    publicFoundItems.textContent = foundCount;
+  }
+}
+
+// =========================================
 // LOAD ITEMS FROM MONGODB
 // =========================================
 
@@ -519,8 +545,7 @@ async function loadItems() {
 
     items = Array.isArray(data) ? data : [];
 
-    totalItems.textContent = items.length;
-
+    updatePublicStats();
     renderItems();
 
   } catch (error) {
@@ -714,6 +739,7 @@ async function updateItemStatus(itemId, newStatus) {
       );
     }
 
+    updatePublicStats();
     renderItems();
 
     if (!myReportsSection.hidden) {
@@ -823,12 +849,10 @@ reportForm.addEventListener("submit", async (event) => {
       await loadItems();
     }
 
-    totalItems.textContent = items.length;
-
+    updatePublicStats();
     renderItems();
     hideReportModal();
 
-    // Refresh My Reports after submitting a report
     if (!myReportsSection.hidden) {
       await loadMyReports();
     }
