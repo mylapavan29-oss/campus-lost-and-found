@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,14 +10,68 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* Page-like navigation using one HTML file */
+
+    body:has(#items:target) .hero,
+    body:has(#items:target) .public-stats,
+    body:has(#items:target) .how-section,
+    body:has(#items:target) #myReportsSection,
+    body:has(#items:target) #adminDashboard {
+      display: none !important;
+    }
+
+    body:has(#reportModal:target) .hero,
+    body:has(#reportModal:target) .public-stats,
+    body:has(#reportModal:target) #items,
+    body:has(#reportModal:target) #myReportsSection,
+    body:has(#reportModal:target) #adminDashboard,
+    body:has(#reportModal:target) .how-section {
+      display: none !important;
+    }
+
+    body:has(#reportModal:target) #reportModal {
+      display: flex !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      pointer-events: auto !important;
+    }
+
+    body:has(#myReportsSection:target) .hero,
+    body:has(#myReportsSection:target) .public-stats,
+    body:has(#myReportsSection:target) #items,
+    body:has(#myReportsSection:target) #adminDashboard,
+    body:has(#myReportsSection:target) .how-section {
+      display: none !important;
+    }
+
+    body:has(#myReportsSection:target) #myReportsSection {
+      display: block !important;
+    }
+
+    body:has(#adminDashboard:target) .hero,
+    body:has(#adminDashboard:target) .public-stats,
+    body:has(#adminDashboard:target) #items,
+    body:has(#adminDashboard:target) #myReportsSection,
+    body:has(#adminDashboard:target) .how-section {
+      display: none !important;
+    }
+
+    body:has(#adminDashboard:target) #adminDashboard {
+      display: block !important;
+    }
+  </style>
 </head>
+
 <body>
 
   <!-- NAVBAR -->
   <header class="navbar">
     <a href="#home" class="logo">
       <span class="logo-icon">⌖</span>
-      <span class="logo-text">Campus<span>Find</span>
+      <span class="logo-text">
+        Campus<span>Find</span>
         <small>Lost & Found Made Easy</small>
       </span>
     </a>
@@ -26,8 +79,10 @@
     <nav class="nav-links">
       <a class="active" href="#home">⌂ &nbsp; Home</a>
       <a href="#items">Browse Items</a>
-      <a href="#items" id="navReportLink">Report Item</a>
+      <a href="#reportModal" id="navReportLink">Report Item</a>
       <a href="#how">About</a>
+      <a href="#myReportsSection">My Reports</a>
+      <a href="#adminDashboard">Admin Dashboard</a>
     </nav>
 
     <div class="nav-auth">
@@ -40,7 +95,9 @@
       <button class="btn btn-primary" id="registerBtn">Register</button>
 
       <div id="userInfo" hidden>
-        <span class="welcome-user">Welcome, <strong id="loggedInUser"></strong></span>
+        <span class="welcome-user">
+          Welcome, <strong id="loggedInUser"></strong>
+        </span>
 
         <button class="btn btn-outline" id="myReportsBtn" type="button" hidden>
           My Reports
@@ -50,12 +107,16 @@
           Admin Dashboard
         </button>
 
-        <button class="btn btn-primary" id="reportBtn">Report Item</button>
-        <button class="btn btn-outline" id="logoutBtn">Logout</button>
+        <button class="btn btn-primary" id="reportBtn">
+          Report Item
+        </button>
+
+        <button class="btn btn-outline" id="logoutBtn">
+          Logout
+        </button>
       </div>
     </div>
   </header>
-
 
   <!-- HERO -->
   <section class="hero" id="home">
@@ -73,8 +134,13 @@
       </p>
 
       <div class="hero-actions">
-        <a href="#items" class="btn btn-primary">⌕ &nbsp; Browse Items</a>
-        <button class="btn btn-outline" id="heroReportBtn">＋ &nbsp; Report Item</button>
+        <a href="#items" class="btn btn-primary">
+          ⌕ &nbsp; Browse Items
+        </a>
+
+        <button class="btn btn-outline" id="heroReportBtn">
+          ＋ &nbsp; Report Item
+        </button>
       </div>
     </div>
 
@@ -82,11 +148,13 @@
       <div class="hero-visual-content">
         <div class="hero-emblem">🎒</div>
         <span class="hero-decoration">✦</span>
-        <p>A Smarter Campus<br><strong>Together</strong></p>
+        <p>
+          A Smarter Campus<br>
+          <strong>Together</strong>
+        </p>
       </div>
     </div>
   </section>
-
 
   <!-- PUBLIC STATISTICS -->
   <section class="public-stats">
@@ -123,20 +191,26 @@
     </div>
   </section>
 
-
-  <!-- MAIN DASHBOARD LAYOUT -->
+  <!-- MAIN DASHBOARD -->
   <main class="dashboard-layout">
 
     <!-- LATEST ITEMS -->
     <section class="latest-panel" id="items">
       <div class="panel-heading">
-        <h2><span class="heading-icon">▣</span> Latest Items</h2>
-        <a href="#searchInput" class="view-all-link">View All →</a>
+        <h2>
+          <span class="heading-icon">▣</span>
+          Latest Items
+        </h2>
+
+        <a href="#searchInput" class="view-all-link">
+          View All →
+        </a>
       </div>
 
       <div class="search-panel">
         <div class="search-input">
           <span>⌕</span>
+
           <input
             type="text"
             id="searchInput"
@@ -177,11 +251,14 @@
       </div>
     </section>
 
-
-    <!-- MY REPORTS SECTION -->
+    <!-- MY REPORTS -->
     <section class="latest-panel my-reports-section" id="myReportsSection" hidden>
       <div class="panel-heading">
-        <h2><span class="heading-icon">▣</span> My Reports</h2>
+        <h2>
+          <span class="heading-icon">▣</span>
+          My Reports
+        </h2>
+
         <span class="live-label">YOUR LISTINGS</span>
       </div>
 
@@ -198,11 +275,14 @@
       </div>
     </section>
 
-
-    <!-- ADMIN DASHBOARD: VISIBLE ONLY TO ADMIN -->
+    <!-- ADMIN DASHBOARD -->
     <section class="admin-section" id="adminDashboard" hidden>
       <div class="panel-heading admin-panel-heading">
-        <h2><span class="heading-icon">⬟</span> Admin Dashboard</h2>
+        <h2>
+          <span class="heading-icon">⬟</span>
+          Admin Dashboard
+        </h2>
+
         <span class="admin-access-label">Administrator</span>
       </div>
 
@@ -249,6 +329,7 @@
               <th>Date</th>
             </tr>
           </thead>
+
           <tbody id="itemsTable">
             <tr>
               <td colspan="6">Loading items...</td>
@@ -265,11 +346,11 @@
 
   </main>
 
-
   <!-- HOW IT WORKS -->
   <section class="how-section" id="how">
     <div class="how-intro">
       <span class="how-lightbulb">✦</span>
+
       <div>
         <h2>How It Works?</h2>
         <p>Get started in just 3 simple steps</p>
@@ -279,6 +360,7 @@
     <div class="how-step">
       <span class="step-number">1</span>
       <span class="step-icon">✎</span>
+
       <div>
         <h3>Report</h3>
         <p>Tell us about your lost or found item</p>
@@ -290,6 +372,7 @@
     <div class="how-step">
       <span class="step-number">2</span>
       <span class="step-icon">⌕</span>
+
       <div>
         <h3>Search</h3>
         <p>Find items on campus</p>
@@ -301,6 +384,7 @@
     <div class="how-step">
       <span class="step-number">3</span>
       <span class="step-icon">♧</span>
+
       <div>
         <h3>Connect</h3>
         <p>Get your item back</p>
@@ -309,13 +393,15 @@
 
     <div class="connected-banner">
       <span class="heart-icon">♡</span>
+
       <div>
         <h3>A More Connected Campus</h3>
-        <p>Together, we can build a caring and helpful campus community.</p>
+        <p>
+          Together, we can build a caring and helpful campus community.
+        </p>
       </div>
     </div>
   </section>
-
 
   <!-- AUTH MODAL -->
   <div class="modal" id="authModal">
@@ -325,26 +411,45 @@
           <span class="tag">WELCOME TO CAMPUSFIND</span>
           <h2 id="authTitle">Login</h2>
         </div>
+
         <button class="close-btn" id="closeAuthModal">×</button>
       </div>
 
       <form id="authForm">
         <div class="form-group" id="nameField" hidden>
           <label for="authName">Full Name</label>
-          <input type="text" id="authName" placeholder="Enter your full name">
+          <input
+            type="text"
+            id="authName"
+            placeholder="Enter your full name"
+          >
         </div>
 
         <div class="form-group">
           <label for="authEmail">Email Address</label>
-          <input type="email" id="authEmail" placeholder="Enter your email" required>
+          <input
+            type="email"
+            id="authEmail"
+            placeholder="Enter your email"
+            required
+          >
         </div>
 
         <div class="form-group">
           <label for="authPassword">Password</label>
-          <input type="password" id="authPassword" placeholder="Enter your password" required>
+          <input
+            type="password"
+            id="authPassword"
+            placeholder="Enter your password"
+            required
+          >
         </div>
 
-        <button type="submit" class="btn btn-primary submit-btn" id="authSubmit">
+        <button
+          type="submit"
+          class="btn btn-primary submit-btn"
+          id="authSubmit"
+        >
           Login
         </button>
       </form>
@@ -356,7 +461,6 @@
     </div>
   </div>
 
-
   <!-- REPORT ITEM MODAL -->
   <div class="modal" id="reportModal">
     <div class="modal-box">
@@ -365,12 +469,14 @@
           <span class="tag">CAMPUS COMMUNITY</span>
           <h2>Report an Item</h2>
         </div>
+
         <button class="close-btn" id="closeModal">×</button>
       </div>
 
       <form id="reportForm">
         <div class="form-group">
           <label for="itemType">Report Type</label>
+
           <select id="itemType" required>
             <option value="">Select report type</option>
             <option value="Lost">Lost Item</option>
@@ -380,11 +486,18 @@
 
         <div class="form-group">
           <label for="itemName">Item Name</label>
-          <input type="text" id="itemName" placeholder="Example: Black Wallet" required>
+
+          <input
+            type="text"
+            id="itemName"
+            placeholder="Example: Black Wallet"
+            required
+          >
         </div>
 
         <div class="form-group">
           <label for="itemCategory">Category</label>
+
           <select id="itemCategory" required>
             <option value="">Select category</option>
             <option value="Electronics">Electronics</option>
@@ -398,12 +511,23 @@
 
         <div class="form-group">
           <label for="itemDescription">Description</label>
-          <textarea id="itemDescription" placeholder="Describe the item..." required></textarea>
+
+          <textarea
+            id="itemDescription"
+            placeholder="Describe the item..."
+            required
+          ></textarea>
         </div>
 
         <div class="form-group">
           <label for="itemLocation">Location</label>
-          <input type="text" id="itemLocation" placeholder="Where was it lost or found?" required>
+
+          <input
+            type="text"
+            id="itemLocation"
+            placeholder="Where was it lost or found?"
+            required
+          >
         </div>
 
         <div class="form-group">
@@ -423,23 +547,29 @@
     </div>
   </div>
 
-
   <!-- TOAST -->
   <div class="toast" id="toast"></div>
-
 
   <!-- FOOTER -->
   <footer class="footer">
     <a href="#home" class="logo">
       <span class="logo-icon">⌖</span>
-      <span class="logo-text">Campus<span>Find</span>
+
+      <span class="logo-text">
+        Campus<span>Find</span>
         <small>Lost & Found Made Easy</small>
       </span>
     </a>
-    <p>Connecting people with their belongings, one report at a time.</p>
+
+    <p>
+      Connecting people with their belongings, one report at a time.
+    </p>
+
     <span>© 2026 CampusFind. All rights reserved.</span>
   </footer>
 
   <script src="code.js"></script>
+
 </body>
 </html>
+ 
